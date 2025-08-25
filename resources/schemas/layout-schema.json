@@ -1,0 +1,317 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://erp-layout-editor/schemas/layout-schema.json",
+  "title": "ERP Layout Schema",
+  "description": "Schema for ERP system layout JSON files",
+  "type": "object",
+  "required": ["id", "name", "type"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the layout",
+      "pattern": "^[a-z][a-z0-9-_]*$",
+      "examples": ["user-form", "product-grid", "dashboard-layout"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the layout",
+      "minLength": 1,
+      "examples": ["User Registration Form", "Product Data Grid", "Main Dashboard"]
+    },
+    "type": {
+      "type": "string",
+      "enum": ["form", "grid", "card", "list", "container", "dialog", "section"],
+      "description": "Type of layout component"
+    },
+    "version": {
+      "type": "string",
+      "description": "Version of the layout",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "default": "1.0.0",
+      "examples": ["1.0.0", "2.1.0", "1.0.0-beta"]
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the layout purpose and functionality"
+    },
+    "properties": {
+      "type": "object",
+      "description": "Layout-specific configuration properties",
+      "additionalProperties": true,
+      "properties": {
+        "width": {
+          "type": ["number", "string"],
+          "description": "Width of the layout component"
+        },
+        "height": {
+          "type": ["number", "string"],
+          "description": "Height of the layout component"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Whether the component is visible",
+          "default": true
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the component is enabled",
+          "default": true
+        }
+      }
+    },
+    "style": {
+      "type": "object",
+      "description": "Style properties for the layout",
+      "properties": {
+        "className": {
+          "type": "string",
+          "description": "CSS class name"
+        },
+        "backgroundColor": {
+          "type": "string",
+          "description": "Background color"
+        },
+        "padding": {
+          "type": ["string", "number"],
+          "description": "Padding value"
+        },
+        "margin": {
+          "type": ["string", "number"],
+          "description": "Margin value"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Validation rules for the layout",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "Whether validation is required",
+          "default": false
+        },
+        "rules": {
+          "type": "array",
+          "description": "Array of validation rules",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["required", "minLength", "maxLength", "pattern", "email", "number", "custom"]
+              },
+              "message": {
+                "type": "string",
+                "description": "Validation error message"
+              },
+              "value": {
+                "description": "Rule value (varies by type)"
+              }
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "object",
+      "description": "Event handlers for the layout",
+      "properties": {
+        "onClick": {
+          "type": "string",
+          "description": "Click event handler"
+        },
+        "onChange": {
+          "type": "string",
+          "description": "Change event handler"
+        },
+        "onSubmit": {
+          "type": "string",
+          "description": "Submit event handler"
+        },
+        "onLoad": {
+          "type": "string",
+          "description": "Load event handler"
+        }
+      }
+    },
+    "children": {
+      "type": "array",
+      "description": "Child layout components",
+      "items": {
+        "$ref": "#"
+      }
+    },
+    "fields": {
+      "type": "array",
+      "description": "Form fields (for form layouts)",
+      "items": {
+        "$ref": "#/definitions/field"
+      }
+    },
+    "columns": {
+      "type": "array", 
+      "description": "Grid columns (for grid layouts)",
+      "items": {
+        "$ref": "#/definitions/column"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "description": "Available actions for the layout",
+      "items": {
+        "$ref": "#/definitions/action"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata for the layout",
+      "properties": {
+        "created": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "modified": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last modification timestamp"
+        },
+        "author": {
+          "type": "string",
+          "description": "Layout author"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags for categorizing the layout",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "field": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique field identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Field display name"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "email", "password", "number", "date", "select", "checkbox", "radio", "textarea", "file"],
+          "description": "Field input type"
+        },
+        "required": {
+          "type": "boolean",
+          "description": "Whether the field is required",
+          "default": false
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Field placeholder text"
+        },
+        "defaultValue": {
+          "description": "Default field value"
+        },
+        "options": {
+          "type": "array",
+          "description": "Options for select/radio fields",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "description": "Option value"
+              },
+              "label": {
+                "type": "string",
+                "description": "Option display label"
+              }
+            }
+          }
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": ["id", "field"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique column identifier"
+        },
+        "field": {
+          "type": "string",
+          "description": "Data field name"
+        },
+        "title": {
+          "type": "string",
+          "description": "Column header title"
+        },
+        "width": {
+          "type": "number",
+          "description": "Column width in pixels"
+        },
+        "sortable": {
+          "type": "boolean",
+          "description": "Whether the column is sortable",
+          "default": true
+        },
+        "filterable": {
+          "type": "boolean",
+          "description": "Whether the column is filterable",
+          "default": true
+        },
+        "type": {
+          "type": "string",
+          "enum": ["text", "number", "date", "boolean", "badge", "link", "image"],
+          "description": "Column data type"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique action identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Action display name"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["primary", "secondary", "success", "warning", "danger", "link"],
+          "description": "Action button type",
+          "default": "secondary"
+        },
+        "action": {
+          "type": "string",
+          "description": "Action to perform"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Action icon name"
+        },
+        "confirmRequired": {
+          "type": "boolean",
+          "description": "Whether confirmation is required",
+          "default": false
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether the action is enabled",
+          "default": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "ERP Layout Base": {
+    "prefix": "erp-layout",
+    "body": [
+      "{",
+      "  \"id\": \"${1:layout-id}\",",
+      "  \"name\": \"${2:Layout Name}\",",
+      "  \"type\": \"${3|form,grid,card,list,container,dialog|}\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"description\": \"${4:Layout description}\",",
+      "  \"properties\": {",
+      "    $5",
+      "  },",
+      "  \"metadata\": {",
+      "    \"created\": \"${CURRENT_YEAR}-${CURRENT_MONTH}-${CURRENT_DATE}T${CURRENT_HOUR}:${CURRENT_MINUTE}:${CURRENT_SECOND}Z\",",
+      "    \"author\": \"$6\"",
+      "  }$0",
+      "}"
+    ],
+    "description": "Create a basic ERP layout structure"
+  },
+  "Form Layout": {
+    "prefix": "erp-form",
+    "body": [
+      "{",
+      "  \"id\": \"${1:form-id}\",",
+      "  \"name\": \"${2:Form Name}\",",
+      "  \"type\": \"form\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"properties\": {",
+      "    \"method\": \"${3|GET,POST,PUT,DELETE|}\",",
+      "    \"validation\": ${4|true,false|},",
+      "    \"autoSave\": ${5|false,true|}",
+      "  },",
+      "  \"fields\": [",
+      "    {",
+      "      \"id\": \"${6:field-id}\",",
+      "      \"name\": \"${7:Field Label}\",",
+      "      \"type\": \"${8|text,email,password,number,select,textarea|}\",",
+      "      \"required\": ${9|false,true|},",
+      "      \"placeholder\": \"${10:Enter value...}\"",
+      "    }$11",
+      "  ],",
+      "  \"actions\": [",
+      "    {",
+      "      \"id\": \"submit\",",
+      "      \"name\": \"Submit\",",
+      "      \"type\": \"primary\",",
+      "      \"action\": \"submit\"",
+      "    },",
+      "    {",
+      "      \"id\": \"cancel\",",
+      "      \"name\": \"Cancel\",",
+      "      \"type\": \"secondary\",",
+      "      \"action\": \"cancel\"",
+      "    }",
+      "  ]$0",
+      "}"
+    ],
+    "description": "Create a form layout with fields and actions"
+  },
+  "Grid Layout": {
+    "prefix": "erp-grid",
+    "body": [
+      "{",
+      "  \"id\": \"${1:grid-id}\",",
+      "  \"name\": \"${2:Grid Name}\",",
+      "  \"type\": \"grid\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"properties\": {",
+      "    \"sortable\": ${3|true,false|},",
+      "    \"pageable\": ${4|true,false|},",
+      "    \"filterable\": ${5|true,false|},",
+      "    \"pageSize\": ${6:25}",
+      "  },",
+      "  \"columns\": [",
+      "    {",
+      "      \"id\": \"${7:col-id}\",",
+      "      \"field\": \"${8:field-name}\",",
+      "      \"title\": \"${9:Column Title}\",",
+      "      \"width\": ${10:150},",
+      "      \"sortable\": ${11|true,false|},",
+      "      \"type\": \"${12|text,number,date,badge|}\"",
+      "    }$13",
+      "  ]$0",
+      "}"
+    ],
+    "description": "Create a data grid layout with columns"
+  },
+  "Form Field": {
+    "prefix": "erp-field",
+    "body": [
+      "{",
+      "  \"id\": \"${1:field-id}\",",
+      "  \"name\": \"${2:Field Label}\",",
+      "  \"type\": \"${3|text,email,password,number,date,select,checkbox,radio,textarea,file|}\",",
+      "  \"required\": ${4|false,true|},",
+      "  \"placeholder\": \"${5:Enter value...}\"$6",
+      "}"
+    ],
+    "description": "Create a form field"
+  },
+  "Grid Column": {
+    "prefix": "erp-column",
+    "body": [
+      "{",
+      "  \"id\": \"${1:col-id}\",",
+      "  \"field\": \"${2:field-name}\",",
+      "  \"title\": \"${3:Column Title}\",",
+      "  \"width\": ${4:150},",
+      "  \"sortable\": ${5|true,false|},",
+      "  \"filterable\": ${6|true,false|},",
+      "  \"type\": \"${7|text,number,date,boolean,badge,link,image|}\"$8",
+      "}"
+    ],
+    "description": "Create a grid column definition"
+  },
+  "Action Button": {
+    "prefix": "erp-action",
+    "body": [
+      "{",
+      "  \"id\": \"${1:action-id}\",",
+      "  \"name\": \"${2:Action Name}\",",
+      "  \"type\": \"${3|primary,secondary,success,warning,danger,link|}\",",
+      "  \"action\": \"${4:action-handler}\",",
+      "  \"icon\": \"${5:icon-name}\",",
+      "  \"enabled\": ${6|true,false|}$7",
+      "}"
+    ],
+    "description": "Create an action button"
+  },
+  "Card Layout": {
+    "prefix": "erp-card",
+    "body": [
+      "{",
+      "  \"id\": \"${1:card-id}\",",
+      "  \"name\": \"${2:Card Name}\",",
+      "  \"type\": \"card\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"properties\": {",
+      "    \"elevation\": ${3|1,2,3,4,5|},",
+      "    \"bordered\": ${4|true,false|},",
+      "    \"hoverable\": ${5|false,true|}",
+      "  },",
+      "  \"header\": {",
+      "    \"title\": \"${6:Card Title}\",",
+      "    \"subtitle\": \"${7:Card subtitle}\"",
+      "  },",
+      "  \"body\": {",
+      "    \"content\": [",
+      "      {",
+      "        \"type\": \"text\",",
+      "        \"value\": \"${8:Card content...}\"",
+      "      }$9",
+      "    ]",
+      "  }$0",
+      "}"
+    ],
+    "description": "Create a card layout"
+  },
+  "List Layout": {
+    "prefix": "erp-list",
+    "body": [
+      "{",
+      "  \"id\": \"${1:list-id}\",",
+      "  \"name\": \"${2:List Name}\",",
+      "  \"type\": \"list\",",
+      "  \"version\": \"1.0.0\",",
+      "  \"properties\": {",
+      "    \"selectable\": ${3|true,false|},",
+      "    \"multiSelect\": ${4|false,true|},",
+      "    \"searchable\": ${5|true,false|}",
+      "  },",
+      "  \"items\": [",
+      "    {",
+      "      \"id\": \"${6:item-id}\",",
+      "      \"primary\": \"${7:Primary text}\",",
+      "      \"secondary\": \"${8:Secondary text}\",",
+      "      \"icon\": \"${9:icon-name}\"",
+      "    }$10",
+      "  ]$0",
+      "}"
+    ],
+    "description": "Create a list layout"
+  },
+  "Validation Rules": {
+    "prefix": "erp-validation",
+    "body": [
+      "\"validation\": {",
+      "  \"required\": ${1|true,false|},",
+      "  \"rules\": [",
+      "    {",
+      "      \"type\": \"${2|required,minLength,maxLength,pattern,email,number|}\",",
+      "      \"message\": \"${3:Validation error message}\",",
+      "      \"value\": ${4:rule-value}",
+      "    }$5",
+      "  ]",
+      "}$0"
+    ],
+    "description": "Add validation rules to a component"
+  },
+  "Style Properties": {
+    "prefix": "erp-style",
+    "body": [
+      "\"style\": {",
+      "  \"className\": \"${1:css-class}\",",
+      "  \"backgroundColor\": \"${2:#ffffff}\",",
+      "  \"padding\": \"${3:16px}\",",
+      "  \"margin\": \"${4:8px}\"$5",
+      "}$0"
+    ],
+    "description": "Add style properties to a component"
+  },
+  "Event Handlers": {
+    "prefix": "erp-events",
+    "body": [
+      "\"events\": {",
+      "  \"${1|onClick,onChange,onSubmit,onLoad|}\": \"${2:handler-function}\"$3",
+      "}$0"
+    ],
+    "description": "Add event handlers to a component"
+  }
+}
